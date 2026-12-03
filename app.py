@@ -14,7 +14,7 @@ st.set_page_config(
     layout="centered",
 )
 
-# 可愛くサンタっぽくするCSS（ダークモード端末でも明るく見やすく固定）
+# ふわっとカラフルなパステルクリスマスCSS
 st.markdown(
     """
     <style>
@@ -22,147 +22,180 @@ st.markdown(
     header {visibility: hidden;}
     footer {visibility: hidden;}
 
-    /* 全体の背景を暖かい雪色＋丸ゴシック寄りのフォントに */
+    /* 全体の背景：パステルグラデーション＋雪のドット */
     .stApp {
-        background: linear-gradient(180deg, #fff5f5 0%, #fffdf9 50%, #f3fbf6 100%);
-        color: #4a2c2a;
+        background-color: #fff6f9;
+        background-image:
+            radial-gradient(#ffffff 2.5px, transparent 2.5px),
+            radial-gradient(rgba(255, 255, 255, 0.8) 2px, transparent 2px),
+            linear-gradient(160deg, #ffeef4 0%, #fffbe8 45%, #eafaf5 78%, #edf5ff 100%);
+        background-size: 36px 36px, 52px 52px, 100% 100%;
+        background-position: 0 0, 18px 18px, 0 0;
+        color: #5c4749;
         font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
     }
 
-    /* キャンディケイン風の上部ライン＋サンタヘッダー */
-    .santa-header {
-        text-align: center;
-        padding: 1.5rem 1.2rem;
-        border-radius: 20px;
-        background: linear-gradient(135deg, #d62828 0%, #b71c1c 100%);
-        color: #ffffff;
-        border: 4px solid #ffffff;
-        box-shadow: 0 8px 20px rgba(183, 28, 28, 0.2);
-        margin-bottom: 1.2rem;
-        position: relative;
-        overflow: hidden;
-    }
+    /* パステルキャンディライン */
     .candy-bar {
-        height: 10px;
+        height: 12px;
         width: 100%;
-        border-radius: 10px;
-        margin-bottom: 1rem;
+        border-radius: 999px;
+        margin-bottom: 1.1rem;
         background: repeating-linear-gradient(
             -45deg,
-            #d62828,
-            #d62828 12px,
-            #ffffff 12px,
+            #ff8fab,
+            #ff8fab 14px,
+            #ffffff 14px,
             #ffffff 24px,
-            #2e7d32 24px,
-            #2e7d32 36px,
-            #ffffff 36px,
-            #ffffff 48px
+            #80ed99 24px,
+            #80ed99 38px,
+            #ffffff 38px,
+            #ffffff 48px,
+            #ffd166 48px,
+            #ffd166 62px,
+            #ffffff 62px,
+            #ffffff 72px,
+            #8ecae6 72px,
+            #8ecae6 86px,
+            #ffffff 86px,
+            #ffffff 96px
         );
+        box-shadow: 0 3px 10px rgba(255, 143, 171, 0.25);
+    }
+
+    /* ヘッダー：ふわっと明るいコーラル〜いちごピンク */
+    .santa-header {
+        text-align: center;
+        padding: 1.6rem 1.2rem;
+        border-radius: 28px;
+        background: linear-gradient(135deg, #ff758f 0%, #ff8fab 50%, #ffb3c6 100%);
+        color: #ffffff;
+        border: 4px solid #ffffff;
+        box-shadow: 0 10px 24px rgba(255, 117, 143, 0.22);
+        margin-bottom: 1.2rem;
     }
     .santa-emoji {
-        font-size: 2.8rem;
-        line-height: 1.1;
-        margin-bottom: 0.3rem;
+        font-size: 2.7rem;
+        line-height: 1.15;
+        margin-bottom: 0.35rem;
+        filter: drop-shadow(0 3px 4px rgba(255, 255, 255, 0.4));
     }
     .santa-header h1 {
-        font-size: 1.45rem;
+        font-size: 1.4rem;
         margin: 0;
         color: #ffffff;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
+        text-shadow: 0 2px 6px rgba(200, 60, 90, 0.25);
     }
     .santa-header p {
         font-size: 0.88rem;
         margin: 0.45rem 0 0 0;
-        color: #ffe8e8;
+        color: #fff5f8;
+        font-weight: 600;
     }
 
-    /* 案内メッセージカード */
+    /* 案内カード：パステルミント＆イエローのふんわりボックス */
     .notice-card {
-        background-color: #ffffff;
-        border: 2px solid #2e7d32;
-        border-left: 8px solid #2e7d32;
-        border-radius: 14px;
-        padding: 0.9rem 1rem;
-        color: #2c4a32;
+        background: linear-gradient(135deg, #ffffff 0%, #f3fff8 100%);
+        border: 2.5px solid #a3e4c2;
+        border-radius: 22px;
+        padding: 1rem 1.15rem;
+        color: #466656;
         font-size: 0.92rem;
-        line-height: 1.6;
+        line-height: 1.65;
         margin-bottom: 1.2rem;
-        box-shadow: 0 3px 10px rgba(46, 125, 50, 0.08);
+        box-shadow: 0 6px 16px rgba(128, 237, 153, 0.16);
     }
 
-    /* フォームを「サンタへの手紙」風のカードに */
+    /* フォーム全体：半透明の白いクラウド風カード */
     [data-testid="stForm"] {
-        background-color: #ffffff;
-        border: 2.5px dashed #e57373;
-        border-radius: 20px;
-        padding: 1.3rem 1.2rem;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        background: rgba(255, 255, 255, 0.92);
+        border: 3px dashed #ffb3c6;
+        border-radius: 28px;
+        padding: 1.4rem 1.2rem;
+        box-shadow: 0 10px 28px rgba(255, 143, 171, 0.14);
     }
 
-    /* 入力欄のラベルと文字色を明示（ダークモード対策） */
+    /* ラベルの色 */
     [data-testid="stForm"] label,
     [data-testid="stForm"] label p {
-        color: #5d3a3a !important;
+        color: #6b4c57 !important;
         font-weight: 700 !important;
         font-size: 0.95rem !important;
     }
+
+    /* Streamlit標準の黒い二重枠を消し、パステル枠に統一 */
+    [data-testid="stForm"] [data-baseweb="input"],
+    [data-testid="stForm"] [data-baseweb="textarea"],
+    [data-testid="stForm"] [data-baseweb="base-input"] {
+        background-color: #fffafd !important;
+        border: 2px solid #f7cad0 !important;
+        border-radius: 16px !important;
+        box-shadow: none !important;
+    }
+    [data-testid="stForm"] [data-baseweb="input"]:focus-within,
+    [data-testid="stForm"] [data-baseweb="textarea"]:focus-within {
+        border-color: #8ecae6 !important;
+        box-shadow: 0 0 0 3px rgba(142, 202, 230, 0.25) !important;
+    }
     [data-testid="stForm"] input,
     [data-testid="stForm"] textarea {
-        background-color: #fffafa !important;
-        color: #333333 !important;
-        border: 1.5px solid #f2c6c6 !important;
-        border-radius: 12px !important;
-        caret-color: #d62828 !important;
+        background-color: transparent !important;
+        color: #4a3a3f !important;
+        border: none !important;
+        caret-color: #ff758f !important;
     }
     [data-testid="stForm"] input::placeholder,
     [data-testid="stForm"] textarea::placeholder {
-        color: #9e8a8a !important;
+        color: #b59aa2 !important;
     }
 
-    /* 送信ボタンを可愛いサンタレッドに */
+    /* 送信ボタン：ポップでふんわりしたグラデーション */
     [data-testid="stFormSubmitButton"] button {
-        background: linear-gradient(135deg, #e53935 0%, #c62828 100%) !important;
+        background: linear-gradient(135deg, #ff758f 0%, #ff9f68 55%, #ffd166 100%) !important;
         color: #ffffff !important;
-        border: 2px solid #ffd54f !important;
+        border: 3px solid #ffffff !important;
         border-radius: 999px !important;
-        padding: 0.65rem 1.2rem !important;
+        padding: 0.7rem 1.2rem !important;
         font-weight: 700 !important;
         font-size: 1rem !important;
-        box-shadow: 0 4px 12px rgba(214, 40, 40, 0.25) !important;
+        text-shadow: 0 1px 3px rgba(180, 60, 60, 0.25) !important;
+        box-shadow: 0 6px 16px rgba(255, 130, 120, 0.3) !important;
     }
     [data-testid="stFormSubmitButton"] button:hover {
-        background: linear-gradient(135deg, #c62828 0%, #b71c1c 100%) !important;
+        filter: brightness(1.04);
     }
 
     /* 受付完了カード */
     .receipt-box {
-        padding: 1.5rem 1.2rem;
-        border-radius: 20px;
-        background-color: #ffffff;
-        border: 3px solid #2e7d32;
-        color: #1b5e20;
+        padding: 1.6rem 1.2rem;
+        border-radius: 28px;
+        background: linear-gradient(180deg, #ffffff 0%, #fffdf2 100%);
+        border: 3px solid #a3e4c2;
+        color: #3d6350;
         text-align: center;
-        box-shadow: 0 8px 20px rgba(46, 125, 50, 0.12);
+        box-shadow: 0 10px 26px rgba(163, 228, 194, 0.28);
     }
     .receipt-id {
         display: inline-block;
-        background-color: #fff3cd;
-        color: #856404;
-        border: 1.5px dashed #f0ad4e;
-        border-radius: 10px;
-        padding: 0.35rem 0.9rem;
+        background: linear-gradient(135deg, #fff3b0 0%, #ffe5ec 100%);
+        color: #7a4b58;
+        border: 2px dashed #ff9ebb;
+        border-radius: 14px;
+        padding: 0.4rem 1rem;
         font-weight: 700;
         font-size: 1.05rem;
-        margin: 0.4rem 0;
+        margin: 0.5rem 0;
     }
 
-    /* 別の人の申請ボタン */
+    /* 別の人の手紙を書くボタン */
     [data-testid="stButton"] button {
         background-color: #ffffff !important;
-        color: #2e7d32 !important;
-        border: 2px solid #2e7d32 !important;
+        color: #52997a !important;
+        border: 2.5px solid #a3e4c2 !important;
         border-radius: 999px !important;
         font-weight: 700 !important;
+        box-shadow: 0 4px 12px rgba(163, 228, 194, 0.2) !important;
     }
     </style>
     """,
@@ -201,7 +234,7 @@ def send_to_discord(
         "embeds": [
             {
                 "title": f"🎁 新しいプレゼント申請 ({receipt_id})",
-                "color": 0xD62828,
+                "color": 0xFF758F,
                 "fields": [
                     {"name": "おなまえ", "value": name, "inline": True},
                     {"name": "受付日時", "value": now_str, "inline": True},
@@ -245,7 +278,7 @@ def main() -> None:
         """
         <div class="candy-bar"></div>
         <div class="santa-header">
-            <div class="santa-emoji">🎅✨🎄</div>
+            <div class="santa-emoji">🎅❄️🎁🎄✨</div>
             <h1>NORTH POLE SANTA OFFICE</h1>
             <p>ほっきょく サンタクロース国際配送事務局 2026</p>
         </div>
@@ -263,11 +296,11 @@ def main() -> None:
         st.markdown(
             f"""
             <div class="receipt-box">
-                <div style="font-size: 2.5rem;">🎁🦌🔔</div>
-                <h3 style="margin: 0.4rem 0; color: #2e7d32;">サンタさんへ届いたよ！</h3>
+                <div style="font-size: 2.6rem;">🎁🦌🔔✨</div>
+                <h3 style="margin: 0.4rem 0; color: #ff758f;">サンタさんへ届いたよ！</h3>
                 <p><strong>{st.session_state.submitted_name}</strong> さんの手紙を、ほっきょくの工場でうけつけました。</p>
                 <div class="receipt-id">うけつけ番号：{st.session_state.receipt_id}</div>
-                <p style="margin-top: 0.8rem;">12月25日の朝を楽しみにしていてね！✨</p>
+                <p style="margin-top: 0.8rem;">12月25日の朝を楽しみにしていてね！🎄</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -284,7 +317,7 @@ def main() -> None:
         """
         <div class="notice-card">
             ❄️ ほしいプレゼントを書いて送ってね！<br>
-            おうちの人には見られないひみつの暗号で、ほっきょくのサンタさんの工場へ直接とどきます。
+            おうちの人には見られないひみつの暗号で、ほっきょくのサンタさんの工場へ直接とどきます 🌟
         </div>
         """,
         unsafe_allow_html=True,
